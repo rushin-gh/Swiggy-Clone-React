@@ -37,19 +37,21 @@
 }
 
 .resto-card {
-  padding: 10px;
+  margin: 5px;
+  padding: 5px;
   width: 200px;
-  height: 350px;
+  background-color: #f0f0f0;
+  /* height: 350px; */
 }
 
 .resto-card:hover {
-  border: 1px solid red;
+  border: 1px solid #ff0000;
   cursor: pointer;
 }
 
 #item-details {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
 }
 
 /* #resto-container {
@@ -57,7 +59,7 @@
 } */
 
 #resto-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: left;
 }

@@ -1,5 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import SwiggyData from "../Data/swiggy-api-response.json";
 
 const Header = () => {
   return (
@@ -25,6 +26,9 @@ const Header = () => {
 };
 
 const Body = () => {
+  const resList =
+    SwiggyData.data.cards[1].card.card.gridElements.infoWithStyle.restaurants;
+
   return (
     <div id="body" className="body-components">
       <div id="search-container">
@@ -33,45 +37,35 @@ const Body = () => {
         <button type="submit">Search</button>
       </div>
       <div id="resto-container">
-        <RestoCard />
-        <RestoCard />
-        <RestoCard />
-        <RestoCard />
-        <RestoCard />
-        <RestoCard />
-        <RestoCard />
-        <RestoCard />
-        <RestoCard />
-        <RestoCard />
-        <RestoCard />
-        <RestoCard />
-        <RestoCard />
-        <RestoCard />
-        <RestoCard />
-        <RestoCard />
+        {resList.map((restaurant) => (
+          <RestoCard key={restaurant.info.id} resDetails={restaurant} />
+        ))}
       </div>
     </div>
   );
 };
 
-const RestoCard = () => {
+const RestoCard = (props) => {
+  const { name, cuisines, avgRating, sla, costForTwo, cloudinaryImageId } =
+    props.resDetails.info;
+
   return (
     <div className="resto-card">
       <div id="resto-card-item-img">
         <img
-          src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/RX_THUMBNAIL/IMAGES/VENDOR/2025/7/28/5252eb92-951f-4501-9260-9ea1dec54a29_1113168.JPG"
+          src={`https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/${cloudinaryImageId}`}
           alt="Momo Kraft"
           className="sc-iktELE llRbQl"
           width="200px"
           height="200px"
         />
       </div>
-      <h2>Meghana Foods</h2>
-      <h4>Veg + Chicken Biryani</h4>
+      <h2>{name}</h2>
+      <h4>{cuisines.join(", ")}</h4>
       <div id="item-details">
-        <span>4*</span>
-        <span>30 Min</span>
-        <span>300 Price for 2</span>
+        <span>{avgRating}*</span>
+        <span>{sla.deliveryTime} Min</span>
+        <span>{costForTwo}</span>
       </div>
     </div>
   );
@@ -90,13 +84,15 @@ const Footer = () => {
 
 const App = () => {
   return (
-    <div id="app" style={{backgroundColor: "#afd9f1"}}>
+    <div id="app" style={{ backgroundColor: "white" }}>
       <Header />
       <Body />
-      <Footer />
+      {/* <Footer /> */}
     </div>
   );
 };
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(<App />);
+
+// https://www.swiggy.com/dapi/restaurants/list/v5?lat=19.1406452&lng=72.9973562&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING

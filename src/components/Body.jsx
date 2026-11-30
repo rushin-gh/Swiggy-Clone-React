@@ -1,14 +1,29 @@
 import SwiggyData from "../data/Swiggy-MockData.json";
 import RestaurantCard from "./RestaurantCard";
-import { useState } from "react";
+import RestaurantShimmerContainer from "./RestaurantShimmerContainer";
+import { useEffect, useState } from "react";
+import { SWIGGY_DATA_API, RESTAURANT_SHIMMER_COUNT } from "../data/constants";
 
 const Body = () => {
-  let [restaurantList, setrestaurantList] = useState(
-    SwiggyData.data.cards[1].card.card.gridElements.infoWithStyle.restaurants,
-  );
+  let [restaurantList, setRestaurantList] = useState([]);
   const rating = 4.5;
 
-  return (
+  useEffect(() => {
+    FetchData();
+  }, []);
+
+  const FetchData = async () => {
+    const data = await fetch(SWIGGY_DATA_API);
+    const json = await data.json();
+
+    setRestaurantList(
+      json.data.cards[1].card.card.gridElements.infoWithStyle.restaurants,
+    );
+  };
+
+  return restaurantList.length == 0 ? (
+    <RestaurantShimmerContainer count={RESTAURANT_SHIMMER_COUNT} />
+  ) : (
     <div id="body" className="body-components">
       {/* <div id="search-container">
         <input type="text" placeholder="Search item" />
@@ -22,7 +37,7 @@ const Body = () => {
             let topRatedRestaurantsList = restaurantList.filter(
               (res) => res.info.avgRating >= rating,
             );
-            setrestaurantList(topRatedRestaurantsList);
+            setRestaurantList(topRatedRestaurantsList);
           }}
         >
           Click
@@ -30,7 +45,7 @@ const Body = () => {
         <button
           type="submit"
           onClick={() => {
-            setrestaurantList(
+            setRestaurantList(
               SwiggyData.data.cards[1].card.card.gridElements.infoWithStyle
                 .restaurants,
             );

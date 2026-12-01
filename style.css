@@ -70,3 +70,7 @@
   flex-wrap: wrap;
   justify-content: left;
 }
+
+#filter-btns {
+  margin-top: 10px;
+}

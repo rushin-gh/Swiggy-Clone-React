@@ -7,4 +7,6 @@ export const IMG_CDN_URL =
 export const APP_LOGO =
   "https://logolook.net/wp-content/uploads/2023/04/Swiggy-Logo.png";
 
-export const RESTAURANT_SHIMMER_COUNT = 15;
+export const RESTAURANT_SHIMMER_COUNT = 20;
+
+export const FILTER_RATING = 4.6;

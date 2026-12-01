@@ -2,11 +2,15 @@ import SwiggyData from "../data/Swiggy-MockData.json";
 import RestaurantCard from "./RestaurantCard";
 import RestaurantShimmerContainer from "./RestaurantShimmerContainer";
 import { useEffect, useState } from "react";
-import { SWIGGY_DATA_API, RESTAURANT_SHIMMER_COUNT } from "../data/constants";
+import {
+  SWIGGY_DATA_API,
+  RESTAURANT_SHIMMER_COUNT,
+  FILTER_RATING,
+} from "../data/constants";
 
-const Body = () => {
+const Body = (props) => {
   let [restaurantList, setRestaurantList] = useState([]);
-  const rating = 4.5;
+  let [isTopRatedSelected, setIsTopRatedSelected] = useState(false);
 
   useEffect(() => {
     FetchData();
@@ -25,33 +29,31 @@ const Body = () => {
     <RestaurantShimmerContainer count={RESTAURANT_SHIMMER_COUNT} />
   ) : (
     <div id="body" className="body-components">
-      {/* <div id="search-container">
+      <div id="search-container">
         <input type="text" placeholder="Search item" />
         &nbsp;&nbsp;
         <button type="submit">Search</button>
-      </div> */}
+      </div>
       <div id="filter-btns">
         <button
           type="submit"
           onClick={() => {
-            let topRatedRestaurantsList = restaurantList.filter(
-              (res) => res.info.avgRating >= rating,
-            );
-            setRestaurantList(topRatedRestaurantsList);
+            if (isTopRatedSelected) {
+              setRestaurantList(
+                SwiggyData.data.cards[1].card.card.gridElements.infoWithStyle
+                  .restaurants,
+              );
+              setIsTopRatedSelected(false);
+            } else {
+              let topRatedRestaurantsList = restaurantList.filter(
+                (res) => res.info.avgRating >= FILTER_RATING,
+              );
+              setRestaurantList(topRatedRestaurantsList);
+              setIsTopRatedSelected(true);
+            }
           }}
         >
-          Click
-        </button>
-        <button
-          type="submit"
-          onClick={() => {
-            setRestaurantList(
-              SwiggyData.data.cards[1].card.card.gridElements.infoWithStyle
-                .restaurants,
-            );
-          }}
-        >
-          Reset
+          {isTopRatedSelected ? "Reset top rated" : "Top rated"}
         </button>
       </div>
       <div id="resto-container">

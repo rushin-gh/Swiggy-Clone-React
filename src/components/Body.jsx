@@ -1,4 +1,4 @@
-// import SwiggyData from "../data/Swiggy-MockData.json";
+import SwiggyData from "../data/Swiggy-MockData.json";
 import RestaurantCard from "./RestaurantCard";
 import RestaurantShimmerContainer from "./RestaurantShimmerContainer";
 import { useEffect, useState } from "react";
@@ -30,6 +30,13 @@ const Body = () => {
     setFilteredRestaurantList(
       json.data.cards[1].card.card.gridElements.infoWithStyle.restaurants,
     );
+
+    // setRestaurantList(
+    //   SwiggyData.data.cards[1].card.card.gridElements.infoWithStyle.restaurants,
+    // );
+    // setFilteredRestaurantList(
+    //   SwiggyData.data.cards[1].card.card.gridElements.infoWithStyle.restaurants,
+    // );
   };
 
   const GetRestaurantData = async () => {
@@ -70,10 +77,6 @@ const Body = () => {
           type="submit"
           onClick={() => {
             if (isTopRatedSelected) {
-              // setRestaurantList(
-              //   SwiggyData.data.cards[1].card.card.gridElements.infoWithStyle
-              //     .restaurants,
-              // );
               setFilteredRestaurantList(restaurantList);
               setIsTopRatedSelected(false);
             } else {

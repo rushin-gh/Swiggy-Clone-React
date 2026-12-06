@@ -1,6 +1,6 @@
-import { use } from "react";
 import { APP_LOGO } from "../data/constants";
 import { useState } from "react";
+import { Link } from "react-router";
 
 const Header = () => {
   const [btnName, setBtnName] = useState("Login");
@@ -13,9 +13,15 @@ const Header = () => {
 
       <div id="navbar">
         <ul>
-          <li>Home</li>
-          <li>About us</li>
-          <li>Contact</li>
+          <li>
+            <Link to="/">Home</Link>
+          </li>
+          <li>
+            <Link to="/about">About us</Link>
+          </li>
+          <li>
+            <Link to="/contact">Contact</Link>
+          </li>
           <li>
             <button
               type="sumbit"

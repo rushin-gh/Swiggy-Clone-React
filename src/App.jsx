@@ -6,13 +6,13 @@ import Error from "./components/Error";
 import AboutUs from "./components/AboutUs";
 import ContactUs from "./components/ContactUs";
 
-import { createBrowserRouter, RouterProvider } from "react-router";
+import { createBrowserRouter, RouterProvider, Outlet } from "react-router";
 
 const App = () => {
   return (
     <div id="app" style={{ backgroundColor: "white" }}>
       <Header />
-      <Body />
+      <Outlet />
       <Footer />
     </div>
   );
@@ -22,15 +22,21 @@ const AppRouter = createBrowserRouter([
   {
     path: "/",
     element: <App />,
+    children: [
+      {
+        path: "/",
+        element: <Body />,
+      },
+      {
+        path: "/about",
+        element: <AboutUs />,
+      },
+      {
+        path: "/contact",
+        element: <ContactUs />,
+      },
+    ],
     errorElement: <Error />,
-  },
-  {
-    path: "/about",
-    element: <AboutUs />,
-  },
-  {
-    path: "/contact",
-    element: <ContactUs />,
   },
 ]);
 

@@ -2,6 +2,7 @@ import SwiggyData from "../data/Swiggy-MockData.json";
 import RestaurantCard from "./RestaurantCard";
 import RestaurantShimmerContainer from "./RestaurantShimmerContainer";
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import {
   SWIGGY_DATA_API,
   RESTAURANT_SHIMMER_COUNT,
@@ -93,7 +94,12 @@ const Body = () => {
       </div>
       <div id="resto-container">
         {filteredRestaurantList.map((restaurant) => (
-          <RestaurantCard key={restaurant.info.id} resDetails={restaurant} />
+          <Link
+            key={restaurant.info.id}
+            to={`/restaurant/${restaurant.info.id}`}
+          >
+            <RestaurantCard resDetails={restaurant} />
+          </Link>
         ))}
       </div>
     </div>

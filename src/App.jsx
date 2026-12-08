@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import Error from "./components/Error";
 import AboutUs from "./components/AboutUs";
 import ContactUs from "./components/ContactUs";
+import Restaurant from "./components/Restaurant";
 
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router";
 
@@ -34,6 +35,10 @@ const AppRouter = createBrowserRouter([
       {
         path: "/contact",
         element: <ContactUs />,
+      },
+      {
+        path: "/restaurant/:resId?",
+        element: <Restaurant />,
       },
     ],
     errorElement: <Error />,

@@ -10,3 +10,5 @@ export const APP_LOGO =
 export const RESTAURANT_SHIMMER_COUNT = 20;
 
 export const FILTER_RATING = 4.6;
+
+export const GITHUB_USER_API = "https://api.github.com/users";

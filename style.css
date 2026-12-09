@@ -74,3 +74,7 @@
 #filter-btns {
   margin-top: 10px;
 }
+
+#user {
+  border: 1px solid blue;
+}

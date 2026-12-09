@@ -6,6 +6,8 @@ import Error from "./components/Error";
 import AboutUs from "./components/AboutUs";
 import ContactUs from "./components/ContactUs";
 import Restaurant from "./components/Restaurant";
+import UserFC from "./components/UserFC";
+import UserCC from "./components/UserCC";
 
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router";
 
@@ -14,6 +16,12 @@ const App = () => {
     <div id="app" style={{ backgroundColor: "white" }}>
       <Header />
       <Outlet />
+      {/* <UserFC
+        name={"Rushi"}
+        email={"dummyuser@gmail.com"}
+        loc={"Navi Mumbai"}
+      />
+      <UserCC name={"Vijay"} email={"dummyuser2@gmail.com"} loc={"Latur"} /> */}
       <Footer />
     </div>
   );

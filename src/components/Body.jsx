@@ -1,8 +1,8 @@
-import SwiggyData from "../data/Swiggy-MockData.json";
 import RestaurantCard from "./RestaurantCard";
 import RestaurantShimmerContainer from "./RestaurantShimmerContainer";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router";
+import useGetRestaurantList from "../utils/useGetRestaurantList";
 import {
   SWIGGY_DATA_API,
   RESTAURANT_SHIMMER_COUNT,
@@ -10,35 +10,11 @@ import {
 } from "../data/constants";
 
 const Body = () => {
-  // let restaurantList = null;
-
-  const [restaurantList, setRestaurantList] = useState([]);
-  const [filteredRestaurantList, setFilteredRestaurantList] = useState([]);
   const [isTopRatedSelected, setIsTopRatedSelected] = useState(false);
   const [searchText, setSearchText] = useState("");
 
-  useEffect(() => {
-    FetchData();
-  }, []);
-
-  const FetchData = async () => {
-    const data = await fetch(SWIGGY_DATA_API);
-    const json = await data.json();
-
-    setRestaurantList(
-      json.data.cards[1].card.card.gridElements.infoWithStyle.restaurants,
-    );
-    setFilteredRestaurantList(
-      json.data.cards[1].card.card.gridElements.infoWithStyle.restaurants,
-    );
-
-    // setRestaurantList(
-    //   SwiggyData.data.cards[1].card.card.gridElements.infoWithStyle.restaurants,
-    // );
-    // setFilteredRestaurantList(
-    //   SwiggyData.data.cards[1].card.card.gridElements.infoWithStyle.restaurants,
-    // );
-  };
+  const { restaurantList, filteredRestaurantList, setFilteredRestaurantList } =
+    useGetRestaurantList();
 
   const GetRestaurantData = async () => {
     const data = await fetch(SWIGGY_DATA_API);

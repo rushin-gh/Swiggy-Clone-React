@@ -6,12 +6,20 @@ import Error from "./components/Error";
 import AboutUs from "./components/AboutUs";
 import ContactUs from "./components/ContactUs";
 import Restaurant from "./components/Restaurant";
-import UserFC from "./components/UserFC";
-import UserCC from "./components/UserCC";
-
+import useGetOnlineStatus from "./utils/useGetOnlineStatus";
+// import Grocery from "./components/Grocery";
+import { lazy, Suspense } from "react";
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router";
 
+const Grocery = lazy(() => import("./components/Grocery"));
+
 const App = () => {
+  const isOnline = useGetOnlineStatus();
+
+  if (!isOnline) {
+    return <h2>You're offlne!</h2>;
+  }
+
   return (
     <div id="app" style={{ backgroundColor: "white" }}>
       <Header />
@@ -47,6 +55,18 @@ const AppRouter = createBrowserRouter([
       {
         path: "/restaurant/:resId?",
         element: <Restaurant />,
+      },
+      {
+        path: "/restaurant/:resId?",
+        element: <Restaurant />,
+      },
+      {
+        path: "/grocery",
+        element: (
+          <Suspense fallback={<h1>Wait!</h1>}>
+            <Grocery />
+          </Suspense>
+        ),
       },
     ],
     errorElement: <Error />,

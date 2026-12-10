@@ -2,7 +2,7 @@ import { APP_LOGO } from "../data/constants";
 import { useState } from "react";
 import { Link } from "react-router";
 
-const Header = () => {
+const Header = (props) => {
   const [btnName, setBtnName] = useState("Login");
 
   return (
@@ -21,6 +21,9 @@ const Header = () => {
           </li>
           <li>
             <Link to="/contact">Contact</Link>
+          </li>
+          <li>
+            <Link to="/grocery">Grocery</Link>
           </li>
           <li>
             <button

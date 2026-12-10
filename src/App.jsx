@@ -7,7 +7,6 @@ import AboutUs from "./components/AboutUs";
 import ContactUs from "./components/ContactUs";
 import Restaurant from "./components/Restaurant";
 import useGetOnlineStatus from "./utils/useGetOnlineStatus";
-// import Grocery from "./components/Grocery";
 import { lazy, Suspense } from "react";
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router";
 
@@ -17,19 +16,19 @@ const App = () => {
   const isOnline = useGetOnlineStatus();
 
   if (!isOnline) {
-    return <h2>You're offlne!</h2>;
+    return (
+      <div className="flex min-h-screen items-center justify-center text-2xl font-semibold text-gray-700">
+        You're offline! Check your internet connection.
+      </div>
+    );
   }
 
   return (
-    <div id="app" style={{ backgroundColor: "white" }}>
+    <div id="app" className="flex min-h-screen flex-col">
       <Header />
-      <Outlet />
-      {/* <UserFC
-        name={"Rushi"}
-        email={"dummyuser@gmail.com"}
-        loc={"Navi Mumbai"}
-      />
-      <UserCC name={"Vijay"} email={"dummyuser2@gmail.com"} loc={"Latur"} /> */}
+      <div className="flex-1">
+        <Outlet />
+      </div>
       <Footer />
     </div>
   );
@@ -63,7 +62,11 @@ const AppRouter = createBrowserRouter([
       {
         path: "/grocery",
         element: (
-          <Suspense fallback={<h1>Wait!</h1>}>
+          <Suspense
+            fallback={
+              <h1 className="py-12 text-center text-xl text-gray-500">Loading...</h1>
+            }
+          >
             <Grocery />
           </Suspense>
         ),

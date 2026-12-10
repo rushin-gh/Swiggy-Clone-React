@@ -31,9 +31,9 @@ class UserCC extends React.Component {
     const { login, name, location, bio } = this.state;
 
     return (
-      <div id="user">
-        <h2>{name}</h2>
-        <div>
+      <div className="rounded-2xl bg-white p-6 shadow-sm">
+        <h2 className="text-xl font-bold text-gray-900">{name}</h2>
+        <div className="mt-2 space-y-1 text-gray-600">
           <div>Login : {login}</div>
           <div>Location : {location}</div>
           <div>Bio : {bio}</div>

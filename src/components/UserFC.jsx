@@ -6,10 +6,11 @@ const UserFC = ({ name, email, loc }) => {
   const [flag, setFlag] = useState(true);
 
   return (
-    <div id="user">
+    <div className="space-y-1 rounded-2xl bg-white p-6 shadow-sm">
       <h1>Count : {count}</h1>
       <h1>Count2 : {count2}</h1>
       <button
+        className="rounded-lg bg-brand px-4 py-2 font-semibold text-white hover:bg-brand-dark"
         onClick={() => {
           if (flag) {
             setCount(count + 1);
